@@ -2,7 +2,9 @@ const admin = require('firebase-admin');
 const path = require('node:path');
 const config = require('./config');
 
-const serviceAccount = require(path.resolve(config.serviceAccountPath));
+const serviceAccount = process.env.FIREBASE_SERVICE_ACCOUNT
+  ? JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT)
+  : require(path.resolve(config.serviceAccountPath));
 admin.initializeApp({ credential: admin.credential.cert(serviceAccount), databaseURL: config.databaseURL });
 const db = admin.database();
 
